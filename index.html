@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Let's Listen and Practice Numbers 20 to 30</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 { margin-bottom: 10px; }
+  p { margin-bottom: 20px; }
+  button {
+    padding: 8px 16px;
+    font-size: 16px;
+    margin: 8px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  #start-screen button, #game-screen button:last-of-type {
+    background: #2563eb; /* Azul */
+  }
+  .sound-btn {
+    background: #22c55e; /* Verde */
+    color: white;
+    font-size: 18px;
+    padding: 6px 10px;
+  }
+  table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    display: inline-block;
+    margin: 10px;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    font-size: 18px;
+  }
+  th { background: #ddd; }
+  #start-screen, #game-screen { display: none; }
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE INICIO -->
+<div id="start-screen">
+  <h1>Let's Listen and Practice Numbers 20 to 30</h1>
+  <p>Click Start to listen and practice numbers in Spanish.</p>
+  <button onclick="startGame()">Start</button>
+</div>
+
+<!-- PANTALLA DE ACTIVIDAD -->
+<div id="game-screen">
+  <h1>Let's Listen and Practice Numbers 20 to 30</h1>
+
+  <!-- Primera columna -->
+  <table>
+    <tr><th>Number</th><th>Sound</th></tr>
+    <tr><td>20</td><td><button class="sound-btn" onclick="playSound('Veinte')">🔊</button></td></tr>
+    <tr><td>21</td><td><button class="sound-btn" onclick="playSound('Veintiuno')">🔊</button></td></tr>
+    <tr><td>22</td><td><button class="sound-btn" onclick="playSound('Veintidos')">🔊</button></td></tr>
+    <tr><td>23</td><td><button class="sound-btn" onclick="playSound('Veintitres')">🔊</button></td></tr>
+    <tr><td>24</td><td><button class="sound-btn" onclick="playSound('Veinticuatro')">🔊</button></td></tr>
+  </table>
+
+  <!-- Segunda columna -->
+  <table>
+    <tr><th>Number</th><th>Sound</th></tr>
+    <tr><td>25</td><td><button class="sound-btn" onclick="playSound('Veinticinco')">🔊</button></td></tr>
+    <tr><td>26</td><td><button class="sound-btn" onclick="playSound('Veintiseis')">🔊</button></td></tr>
+    <tr><td>27</td><td><button class="sound-btn" onclick="playSound('Veintisiete')">🔊</button></td></tr>
+    <tr><td>28</td><td><button class="sound-btn" onclick="playSound('Veintiocho')">🔊</button></td></tr>
+    <tr><td>29</td><td><button class="sound-btn" onclick="playSound('Veintinueve')">🔊</button></td></tr>
+    <tr><td>30</td><td><button class="sound-btn" onclick="playSound('Treinta')">🔊</button></td></tr>
+  </table>
+
+  <div>
+    <button onclick="restartGame()">Restart</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById("start-screen").style.display = "block";
+
+  function startGame() {
+    document.getElementById("start-screen").style.display = "none";
+    document.getElementById("game-screen").style.display = "block";
+  }
+
+  function restartGame() {
+    document.getElementById("game-screen").style.display = "none";
+    document.getElementById("start-screen").style.display = "block";
+    speechSynthesis.cancel();
+  }
+
+  function playSound(text) {
+    let utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "es-ES";
+    utterance.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  }
+</script>
+</body>
+</html>
